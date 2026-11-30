@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1
+
+### Fixed
+
+- Desktop app linked to a server: hosts only the server can reach showed as offline. They are checked through the server on Termix 26.12.0 and later
+
 ## 1.2.0
 
 ### Changed

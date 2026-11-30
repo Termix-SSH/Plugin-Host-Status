@@ -349,7 +349,10 @@ export class HostStatusService implements PluginHostStatusProvider {
     try {
       if (await this.deps.hasActiveSession(target.id)) return true;
       const port = await this.portFor(target);
-      return target.jumpHosts.length > 0
+      // A host only the linked server can reach is checked through its relay
+      // by core, like one behind jump hosts.
+      const relayed = (target as { relayed?: boolean }).relayed === true;
+      return target.jumpHosts.length > 0 || relayed
         ? await this.deps.pingThroughJumpHosts(target, port)
         : await this.deps.ping(target.ip, port);
     } catch {

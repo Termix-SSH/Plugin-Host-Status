@@ -236,6 +236,17 @@ describe("HostStatusService", () => {
     expect(pingThroughJumpHosts).toHaveBeenCalledOnce();
   });
 
+  it("lets core check a host the linked server relays (Termix#1946)", async () => {
+    const { service, ping, pingThroughJumpHosts } = setup([
+      target(1, { relayed: true } as Partial<StatusTarget>),
+    ]);
+    active = service;
+    await service.statusesFor("owner", null);
+    await flush();
+    expect(ping).not.toHaveBeenCalled();
+    expect(pingThroughJumpHosts).toHaveBeenCalledOnce();
+  });
+
   it("asks a registered plugin for a protocol's port", async () => {
     const { service, ping } = setup([target(1, { connectionType: "rdp" })]);
     active = service;
